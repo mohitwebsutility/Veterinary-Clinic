@@ -1,0 +1,551 @@
+```php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/includes/bootstrap.php';
+
+redirect_preferred_lang('services');
+
+$pagePath = 'services';
+$pageTitle = 'Veterinary Services | DQTEST LLC';
+$pageDescription = 'Veterinary healthcare services for companion animals, birds, livestock, camels, horses and exotic pets at Veterinary Clinic – DQTEST LLC.';
+$activeNav = 'services';
+
+require __DIR__ . '/includes/header.php';
+?>
+
+<style>
+.services-intro {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #e4e9e4;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .07);
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .11);
+}
+
+.service-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f0f2ee;
+}
+
+.service-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.service-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.service-label {
+    margin: 0 0 10px;
+    color: #54745b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.service-content h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.service-content p {
+    margin: 0 0 16px;
+    line-height: 1.7;
+}
+
+.service-content ul {
+    margin: 0 0 22px;
+    padding-left: 20px;
+}
+
+.service-content li {
+    margin-bottom: 9px;
+    line-height: 1.6;
+}
+
+.service-link {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.service-link a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.service-link a:hover {
+    text-decoration: underline;
+}
+
+.services-cta {
+    margin-top: 48px;
+    padding: 36px 24px;
+    text-align: center;
+    border-radius: 14px;
+    background: #f2f5f0;
+}
+
+.services-cta h2 {
+    margin: 0 0 12px;
+}
+
+.services-cta p {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    line-height: 1.7;
+}
+
+@media (max-width: 991px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
+
+@media (max-width: 575px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .service-content {
+        padding: 20px;
+    }
+
+    .service-content h2 {
+        font-size: 19px;
+    }
+
+    .services-cta {
+        margin-top: 30px;
+        padding: 26px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-card {
+        transition: none;
+    }
+
+    .service-card:hover {
+        transform: none;
+    }
+}
+</style>
+
+
+<section class="page-hero">
+    <div class="container narrow">
+
+        <?php require __DIR__ . '/includes/crumbs.php'; ?>
+
+        <div class="services-intro">
+            <p class="eyebrow">VETERINARY CLINIC – DQTEST LLC</p>
+
+            <h1>Our Veterinary Services</h1>
+
+            <p class="lead-text">
+                Enrich • Prevention • Health
+            </p>
+
+            <p>
+                We are committed to relieving pain and suffering and
+                promoting animal health through compassionate veterinary
+                care for animals great and small.
+            </p>
+
+            <p>
+                We care for companion animals and birds, livestock,
+                camels, horses and exotic pets.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="services-grid">
+
+        
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/veterinary-consultation.webp')) ?>"
+                        alt="Veterinarian examining an animal"
+                        width="640"
+                        height="400"
+                        loading="eager"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 01</p>
+
+                    <h2>Comprehensive Veterinary Consultation Services</h2>
+
+                    <p>
+                        Professional veterinary consultations focused on
+                        assessing animal health and identifying appropriate care.
+                    </p>
+
+                    <ul>
+                        <li>Clinical examination and health assessment.</li>
+                        <li>Discussion of symptoms and medical history.</li>
+                        <li>Preventive healthcare guidance and follow-up recommendations.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/veterinary-surgery.webp')) ?>"
+                        alt="Veterinary surgical care"
+                        width="640"
+                        height="400"
+                        loading="eager"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 02</p>
+
+                    <h2>Advanced Veterinary Surgery Services</h2>
+
+                    <p>
+                        Surgical assessment and treatment planning based on
+                        each animal's individual clinical needs.
+                    </p>
+
+                    <ul>
+                        <li>Surgical consultation and treatment planning.</li>
+                        <li>Trauma and orthopaedic procedures where indicated.</li>
+                        <li>Endoscopy, laparoscopy and CO₂ laser surgery where available and appropriate.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/veterinary-radiology.webp')) ?>"
+                        alt="Veterinary diagnostic imaging"
+                        width="640"
+                        height="400"
+                        loading="eager"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 03</p>
+
+                    <h2>Radiology and Diagnostic Imaging</h2>
+
+                    <p>
+                        Diagnostic imaging to help investigate injuries,
+                        illnesses and other health concerns.
+                    </p>
+
+                    <ul>
+                        <li>Imaging selected according to clinical requirements.</li>
+                        <li>Support for investigating internal conditions and injuries.</li>
+                        <li>Results considered alongside examinations and other tests.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/veterinary-laboratory.webp')) ?>"
+                        alt="Veterinary laboratory sample testing"
+                        width="640"
+                        height="400"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 04</p>
+
+                    <h2>Laboratory Services</h2>
+
+                    <p>
+                        Laboratory investigations that support diagnosis,
+                        treatment planning and health monitoring.
+                    </p>
+
+                    <ul>
+                        <li>Diagnostic sample collection and assessment.</li>
+                        <li>Laboratory testing based on clinical requirements.</li>
+                        <li>Results to support veterinary treatment decisions.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/veterinary-pharmacy.webp')) ?>"
+                        alt="Veterinary medicines and animal healthcare products"
+                        width="640"
+                        height="400"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 05</p>
+
+                    <h2>Pharmacy</h2>
+
+                    <p>
+                        Veterinary medicines and animal healthcare products,
+                        subject to availability and applicable requirements.
+                    </p>
+
+                    <ul>
+                        <li>Guidance on prescribed veterinary medicines.</li>
+                        <li>Information about appropriate administration and storage.</li>
+                        <li>Medicines supplied in accordance with veterinary direction and applicable regulations.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/animal-identification.webp')) ?>"
+                        alt="Veterinarian checking animal identification"
+                        width="640"
+                        height="400"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 06</p>
+
+                    <h2>ID Certification and Travel Documentation</h2>
+
+                    <p>
+                        Assistance with animal identification and relevant
+                        veterinary travel documentation.
+                    </p>
+
+                    <ul>
+                        <li>Animal identification and microchipping where available.</li>
+                        <li>Guidance on veterinary certificates and supporting documents.</li>
+                        <li>Travel documentation based on destination requirements and applicable regulations.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/veterinary-laser-therapy.webp')) ?>"
+                        alt="Veterinary laser therapy"
+                        width="640"
+                        height="400"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 07</p>
+
+                    <h2>Laser Therapy</h2>
+
+                    <p>
+                        Laser therapy may be included in a veterinary
+                        treatment plan when clinically appropriate.
+                    </p>
+
+                    <ul>
+                        <li>Assessment of suitability for laser therapy.</li>
+                        <li>Treatment planning based on the animal's condition.</li>
+                        <li>Progress monitoring as recommended by the veterinarian.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/veterinary-dental-care.webp')) ?>"
+                        alt="Veterinarian examining an animal's teeth"
+                        width="640"
+                        height="400"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 08</p>
+
+                    <h2>Dental Care and Oral Health</h2>
+
+                    <p>
+                        Veterinary dental care to assess teeth and gums
+                        and help maintain oral health.
+                    </p>
+
+                    <ul>
+                        <li>Dental and oral health examinations.</li>
+                        <li>Assessment of dental concerns.</li>
+                        <li>Advice on home dental care and follow-up.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        
+            <article class="service-card">
+                <div class="service-image">
+                    <img
+                        src="<?= e(asset('img/services/pet-grooming.webp')) ?>"
+                        alt="Professional pet grooming"
+                        width="640"
+                        height="400"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="service-content">
+                    <p class="service-label">Service 09</p>
+
+                    <h2>Grooming Services</h2>
+
+                    <p>
+                        Grooming services for cats and dogs, with attention
+                        to cleanliness, comfort and animal welfare.
+                    </p>
+
+                    <ul>
+                        <li>Coat brushing, clipping and general grooming.</li>
+                        <li>Bathing and medicated shampoos when appropriate.</li>
+                        <li>Handling and sedation decisions based on individual needs and veterinary assessment.</li>
+                    </ul>
+
+                    <div class="service-link">
+                        <a href="<?= e(url('contact')) ?>#appointment">
+                            Book an Appointment &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+
+        <div class="services-cta">
+            <h2>How Can We Help Your Animal?</h2>
+
+            <p>
+                Contact Veterinary Clinic – DQTEST LLC to discuss your
+                animal's healthcare needs and arrange an appointment.
+            </p>
+
+            <a
+                class="btn btn-brand"
+                href="<?= e(url('contact')) ?>#appointment"
+            >
+                Book an Appointment
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

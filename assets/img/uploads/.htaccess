@@ -1,0 +1,8 @@
+# Uploaded images only. Refuse scripts even if a file slips past validation.
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php3|phar|cgi|pl)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+Options -ExecCGI
+AddType text/plain .php .phtml .php3 .phar

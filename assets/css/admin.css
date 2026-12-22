@@ -1,0 +1,73 @@
+/* Staff area. English, left to right, same clinic colours. */
+body.admin-body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.6;
+}
+
+.admin-shell { display: flex; min-height: 100vh; }
+
+.admin-side {
+    width: 250px;
+    flex: none;
+    background: var(--navy);
+    color: #FBF5E6;
+    padding: 1.2rem 1rem 2rem;
+}
+.admin-side a { color: #FBF5E6; text-decoration: none; }
+.admin-brand {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+.admin-brand img { width: 48px; height: 48px; border-radius: 0.8rem; object-fit: cover; background: #fff; }
+.admin-nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.admin-nav a,
+.admin-nav button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.7rem;
+    color: #FBF5E6;
+    background: transparent;
+    border: 0;
+    text-align: start;
+    width: 100%;
+    font-weight: 600;
+}
+.admin-nav a:hover,
+.admin-nav a.active,
+.admin-nav button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.admin-nav .badge { background: var(--red); }
+
+.admin-main { flex: 1; padding: 1.4rem; min-width: 0; }
+.admin-top { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.admin-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.1rem;
+    border: 1px solid rgba(27, 42, 74, 0.08);
+    box-shadow: var(--shadow);
+}
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+@media (min-width: 992px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+.stat-grid strong { display: block; font-size: 1.8rem; line-height: 1.2; }
+.table td, .table th { vertical-align: middle; }
+.ql-toolbar, .ql-container { background: #fff; }
+.ql-editor { min-height: 220px; font-size: 16px; }
+.editor-label { font-weight: 700; margin-bottom: 0.35rem; }
+
+@media (max-width: 991.98px) {
+    .admin-shell { flex-direction: column; }
+    .admin-side { width: 100%; }
+    .admin-nav { flex-direction: row; overflow-x: auto; }
+    .admin-nav a, .admin-nav button { width: auto; white-space: nowrap; }
+}

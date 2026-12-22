@@ -1,0 +1,68 @@
+# Veterinary Clinic – DQTEST
+# Works when this folder is the site root (public_html or an XAMPP folder).
+# If the site lives in a subfolder, uncomment and edit RewriteBase.
+
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header set X-XSS-Protection "0"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+<FilesMatch "\.(sql|md|log|ini|env|example)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<Files "router.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Files>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # RewriteBase /clinic
+
+    RewriteRule ^\.git - [F,L]
+    RewriteRule ^(config|includes|lang|storage)(/|$) - [F,L]
+    RewriteRule ^assets/img/uploads/.*\.(php|phtml|php3|phar)$ - [F,L]
+
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^(en|ar)/?$ index.php?lang=$1 [QSA,L]
+    RewriteRule ^(en|ar)/about/?$ about.php?lang=$1 [QSA,L]
+    RewriteRule ^(en|ar)/services/?$ services.php?lang=$1 [QSA,L]
+    RewriteRule ^(en|ar)/services/([a-z0-9-]+)/?$ service.php?lang=$1&slug=$2 [QSA,L]
+    RewriteRule ^(en|ar)/contact/?$ contact.php?lang=$1 [QSA,L]
+    RewriteRule ^(en|ar)/blog/?$ blog.php?lang=$1 [QSA,L]
+    RewriteRule ^(en|ar)/blog/([a-z0-9-]+)/?$ post.php?lang=$1&slug=$2 [QSA,L]
+
+    RewriteRule ^$ index.php [L]
+    RewriteRule ^ 404.php [L]
+</IfModule>
